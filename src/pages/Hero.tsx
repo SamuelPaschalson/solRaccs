@@ -31,7 +31,7 @@ export default function Hero() {
   const navLinks = ["About", "Products", "Token", "NFT", "Roadmap"]
 
   return (
-    <section className="relative min-h-screen text-white overflow-hidden bg-black">
+    <section className="relative min-h-screen text-white overflow-hidden bg-black selection:bg-red-500 selection:text-white">
       {/* ================= RED CRYPTO BACKGROUND ================= */}
       <div className="absolute inset-0">
         <div className="absolute inset-0 bg-gradient-to-br from-[#0C0B0F] via-[#2C0B0B] to-[#0B0B0B]" />
