@@ -1,83 +1,95 @@
-import React from 'react';
-import Logo from '@/assets/logo.png';
-import X from '@/assets/x.svg';
-import Telegram from '@/assets/telegram.svg';
+'use client'
 
-const Footer: React.FC = () => {
+import { Twitter, MessageCircle } from "lucide-react"
+
+export default function Footer() {
   return (
-    <footer className="w-full text-white py-8 px-4">
-      <div className="container mx-auto">
-        {/* Top Section: Logo, Navigation, Social Icons */}
-        <div className="flex flex-col md:flex-row items-center justify-between mb-6 gap-6 md:gap-0">
-          <div className="flex justify-start">
-            <img src={Logo} className="h-16 md:h-20" alt="SolRaccs Logo" />
+    <footer className="relative text-white overflow-hidden">
+
+      {/* 🔴 Subtle red glow */}
+      <div className="absolute inset-0 pointer-events-none">
+        <div className="absolute -top-40 left-1/2 -translate-x-1/2 w-[500px] h-[500px] bg-red-500/10 blur-[140px]" />
+      </div>
+
+      {/* Main content */}
+      <div className="relative z-10 max-w-7xl mx-auto px-6 py-16 grid gap-12 md:grid-cols-3">
+
+        {/* Brand */}
+        <div>
+          <div className="flex items-center gap-3">
+            <img
+              src="/solraccs.jpg"
+              alt="Solraccs Logo"
+              className="w-14 h-14 rounded-full border border-white/10"
+            />
+            <h3 className="text-xl font-semibold">Solraccs</h3>
           </div>
 
-          {/* Navigation Links in the center */}
-          <div className="flex flex-wrap justify-center gap-4 md:gap-6">
-            {[
-              'Home',
-              'About Us',
-              'Features',
-              'Tokenomics',
-              'Roadmap',
-              'FAQ',
-            ].map((item) => (
-              <a
-                key={item}
-                href="#"
-                className="text-gray-300 hover:text-white transition-colors duration-200 text-sm md:text-base"
-              >
-                {item}
-              </a>
+          <p className="mt-4 text-white/60 text-sm leading-relaxed max-w-sm">
+            AI-powered tools for smarter trading, analytics, and decentralized finance on Solana.
+          </p>
+
+          {/* Social Icons */}
+          <div className="mt-6 flex items-center gap-4">
+            <a
+              href="http://t.me/Raccsonsol"
+              target="_blank"
+              aria-label="Telegram"
+              className="p-2 rounded-full bg-white/5 border border-white/10 hover:bg-red-500/20 hover:border-red-400 transition"
+            >
+              <MessageCircle size={18} />
+            </a>
+
+            <a
+              href="https://x.com/Solraccs"
+              target="_blank"
+              aria-label="Twitter"
+              className="p-2 rounded-full bg-white/5 border border-white/10 hover:bg-red-500/20 hover:border-red-400 transition"
+            >
+              <Twitter size={18} />
+            </a>
+          </div>
+        </div>
+
+        {/* Links */}
+        <div className="text-sm">
+          <h4 className="font-semibold mb-4">Resources</h4>
+          <ul className="space-y-2">
+            {["About", "Products", "Token", "NFT", "Roadmap"].map(link => (
+              <li key={link}>
+                <a
+                  href={`#${link.toLowerCase()}`}
+                  className="text-white/60 hover:text-red-400 transition"
+                >
+                  {link}
+                </a>
+              </li>
             ))}
-          </div>
-          <div className="flex justify-end gap-4 mt-4"></div>
+          </ul>
         </div>
 
-        {/* Copyright Text */}
-        <div className="flex flex-row justify-between">
-          <div className="text-center pt-6">
-            <p className="text-gray-400 text-sm md:text-base">
-              Copyright© 2025 SolRaccs. All rights reserved.
-            </p>
-          </div>
-          <div className="flex justify-end gap-4 mt-4">
-            {/* <a
-              href="#"
-              className="text-gray-300 hover:text-white transition-colors"
-            >
-              <img
-                src={Discord}
-                className="h-6 w-6 md:h-8 md:w-8"
-                alt="Discord"
-              />
-            </a> */}
-            <a
-              href="https://x.com/raccsonsol"
-              className="text-gray-300 hover:text-white transition-colors"
-            >
-              <img
-                src={X}
-                className="h-6 w-6 md:h-8 md:w-8"
-                alt="X (Twitter)"
-              />
-            </a>
-            <a
-              href="https://t.me/+CXFyzu2DLl5mMTI0"
-              className="text-gray-300 hover:text-white transition-colors"
-            >
-              <img
-                src={Telegram}
-                className="h-6 w-6 md:h-8 md:w-8"
-                alt="Telegram"
-              />
-            </a>
-          </div>
+        {/* Community */}
+        <div>
+          <h4 className="font-semibold mb-4">Community</h4>
+          <p className="text-white/60 text-sm mb-6 max-w-sm">
+            All announcements, updates, and product releases are shared through our official community channels.
+          </p>
+
+          <a
+            href="https://t.me/Raccsonsol"
+            target="_blank"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-red-500 to-red-600 hover:opacity-90 transition text-sm font-medium shadow-lg shadow-red-500/20"
+          >
+            Join Telegram
+          </a>
         </div>
+
+      </div>
+
+      {/* Bottom bar */}
+      <div className="relative z-10 border-t border-white/10 py-6 text-center text-xs text-white/50">
+        © {new Date().getFullYear()} Solraccs. All rights reserved.
       </div>
     </footer>
-  );
-};
-
-export default Footer;
+  )
+}
